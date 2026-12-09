@@ -1,10 +1,10 @@
 # 004 · Web foundation: routes, layout, departure prefs, a11y
 
 ## Status
-not_started
+in_progress (agent, 2026-12-09)
 
 ## Linear
-TBD
+PRO-1073
 
 ## Lane
 web
