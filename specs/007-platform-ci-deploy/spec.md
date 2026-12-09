@@ -1,10 +1,10 @@
 # 007 · Platform: CI hardening and deploy pipelines (no prod deploys)
 
 ## Status
-not_started
+in_progress (agent, 2026-12-09)
 
 ## Linear
-TBD
+PRO-1075
 
 ## Lane
 platform
