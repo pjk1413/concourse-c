@@ -2,10 +2,11 @@
 
 Append-only log: date, agent, what was done, commands run and results, next step.
 
-## 2026-12-09 — agent (PRO-1073)
+## 2026-12-09 — agent
 
 ### Done
 - Claimed spec; branch `spec/004-web-foundation` (worktree `../cc-004`).
+- Patrick: do not use Linear for Concourse C — `## Linear` left as `TBD`; ignore PRO-1073; no further Linear updates.
 - Routes (static export): `/`, `/trip/[slug]/` (SSG from destination slug list; API fetch with fallback slugs), `/trips/`, `/signin/`.
 - Responsive layout: Main (01) mobile board + form; DesktopToday (08) layout shell ≥1024px (hero + board + 3-col placeholders). Single column <720px.
 - Departure prefs in `localStorage` (`cc-departure`): origin, leave, return, party; defaults next Fri–Sun, 2 adults; zod validation.
