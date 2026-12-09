@@ -1,10 +1,10 @@
 # 005 · Tower foundation: admin sign-in with MFA, protected shell
 
 ## Status
-not_started
+in_progress (agent, 2026-12-09)
 
 ## Linear
-TBD
+PRO-1074
 
 ## Lane
 tower
