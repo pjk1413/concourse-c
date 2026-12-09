@@ -3,10 +3,25 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "test": "vitest run",
-    "lint": "biome check test",
-    "typecheck": "tsc --noEmit"
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./types.gen.ts"
   },
-  "devDependencies": { "typescript": "^5.6.3", "vitest": "^2.1.4" }
+  "scripts": {
+    "start": "node scripts/supabase-run.mjs start",
+    "stop": "node scripts/supabase-run.mjs stop",
+    "status": "node scripts/supabase-run.mjs status",
+    "reset": "node scripts/reset.mjs",
+    "gen:types": "node scripts/gen-types.mjs",
+    "test": "vitest run",
+    "lint": "biome check scripts src test",
+    "typecheck": "tsc --noEmit",
+    "test:rls": "RUN_RLS_INTEGRATION=1 vitest run test/rls.integration.test.ts"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.5",
+    "pg": "^8.16.3",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
 }
