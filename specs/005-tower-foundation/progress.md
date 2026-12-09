@@ -33,3 +33,7 @@ Fix: `useLiveAuth()` — stub unless URL + anon key are set and mode is not `stu
 - `pnpm --filter @concourse/tower test` — 9/9
 - stub e2e — 3/3
 - `./init.sh` — pass
+
+## 2026-12-09 · agent · Linear unused for Concourse C
+
+Per Patrick: do not use Linear for this repo. Spec `## Linear` reset to `TBD`. No further Linear updates.
