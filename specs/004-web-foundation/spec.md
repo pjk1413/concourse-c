@@ -1,7 +1,7 @@
 # 004 · Web foundation: routes, layout, departure prefs, a11y
 
 ## Status
-in_progress (agent, 2026-12-09)
+done
 
 ## Linear
 PRO-1073
@@ -36,9 +36,9 @@ Out:
 - Real data for Today or trip detail (specs 022, 023).
 
 ## Acceptance criteria
-- [ ] Every route renders in light and dark with no axe violations.
-- [ ] Theme: first visit light; toggle persists (existing e2e keeps passing).
-- [ ] Departure form keeps its values across reloads.
+- [x] Every route renders in light and dark with no axe violations.
+- [x] Theme: first visit light; toggle persists (existing e2e keeps passing).
+- [x] Departure form keeps its values across reloads.
 
 ## Verification
 - `./init.sh` passes (lint, typecheck, unit, structure).
