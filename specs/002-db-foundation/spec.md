@@ -1,10 +1,10 @@
 # 002 · Database foundation: local Supabase, typed access, RLS tests
 
 ## Status
-not_started
+in_progress (agent, 2026-12-09)
 
 ## Linear
-TBD
+PRO-1072
 
 ## Lane
 db
