@@ -1,0 +1,75 @@
+{
+  "$ref": "#/definitions/ProviderCapability",
+  "definitions": {
+    "ProviderCapability": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "backgroundSearch": {
+          "type": "boolean"
+        },
+        "cacheHours": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "displayPrice": {
+          "type": "boolean"
+        },
+        "derivedRanges": {
+          "type": "boolean"
+        },
+        "deepLinks": {
+          "type": "boolean"
+        },
+        "eventReuse": {
+          "type": "boolean"
+        },
+        "approvedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approvedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "provider",
+        "backgroundSearch",
+        "cacheHours",
+        "displayPrice",
+        "derivedRanges",
+        "deepLinks",
+        "eventReuse",
+        "approvedBy",
+        "approvedAt",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

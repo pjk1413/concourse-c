@@ -1,0 +1,61 @@
+{
+  "$ref": "#/definitions/Reservation",
+  "definitions": {
+    "Reservation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tripItemId": {
+          "$ref": "#/definitions/Reservation/properties/id"
+        },
+        "userId": {
+          "$ref": "#/definitions/Reservation/properties/id"
+        },
+        "providerName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirmationRefEnc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordedUsd": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "tripItemId",
+        "userId",
+        "providerName",
+        "confirmationRefEnc",
+        "recordedUsd",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

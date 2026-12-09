@@ -1,0 +1,156 @@
+{
+  "$ref": "#/definitions/TripGuide",
+  "definitions": {
+    "TripGuide": {
+      "type": "object",
+      "properties": {
+        "destination": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        },
+        "neighborhoods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "$ref": "#/definitions/TripGuide/properties/destination"
+              },
+              "destination": {
+                "$ref": "#/definitions/TripGuide/properties/destination"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 280
+              },
+              "recommended": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "slug",
+              "destination",
+              "name",
+              "summary",
+              "recommended"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "gettingAround": {
+          "type": "string",
+          "minLength": 1
+        },
+        "thingsToDo": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "destination": {
+                "$ref": "#/definitions/TripGuide/properties/destination"
+              },
+              "neighborhood": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/TripGuide/properties/destination"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "restaurant",
+                  "sight",
+                  "activity",
+                  "transit",
+                  "event"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "isFree": {
+                "type": "boolean"
+              },
+              "validUntil": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sourceRecordId": {
+                "anyOf": [
+                  {
+                    "$ref": "#/definitions/TripGuide/properties/thingsToDo/items/properties/id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "id",
+              "destination",
+              "neighborhood",
+              "kind",
+              "name",
+              "summary",
+              "isFree",
+              "validUntil",
+              "sourceRecordId",
+              "updatedAt"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "destination",
+        "city",
+        "why",
+        "neighborhoods",
+        "gettingAround",
+        "thingsToDo"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
