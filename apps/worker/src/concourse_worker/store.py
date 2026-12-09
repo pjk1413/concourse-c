@@ -1,5 +1,5 @@
-"""SQLite job store: run IDs, checkpoints, retry state and heartbeat. Local working data only:
-no traveler data ever lands here (docs/design-docs/data-zones.md)."""
+"""SQLite job store: run IDs, checkpoints, retry state, cost ledger and heartbeat.
+Local working data only: no traveler data ever lands here (docs/design-docs/data-zones.md)."""
 
 from __future__ import annotations
 
@@ -24,11 +24,23 @@ create table if not exists heartbeat (
   last_seen_at text not null,
   last_run_id text
 );
+create table if not exists costs (
+  id integer primary key autoincrement,
+  day text not null,
+  amount_usd real not null,
+  note text not null default '',
+  created_at text not null
+);
+create index if not exists costs_day_idx on costs(day);
 """
 
 
 def _now() -> str:
     return datetime.now(UTC).isoformat()
+
+
+def _utc_day() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%d")
 
 
 class Store:
@@ -72,6 +84,25 @@ class Store:
     def status(self, run_id: str) -> str | None:
         row = self.db.execute("select status from runs where run_id=?", (run_id,)).fetchone()
         return None if row is None else str(row[0])
+
+    def heartbeat(self) -> dict[str, str | None]:
+        row = self.db.execute("select last_seen_at, last_run_id from heartbeat where id = 1").fetchone()
+        if row is None:
+            return {"lastSeenAt": None, "lastRunId": None}
+        return {"lastSeenAt": str(row[0]), "lastRunId": None if row[1] is None else str(row[1])}
+
+    def spend_today_usd(self) -> float:
+        row = self.db.execute("select coalesce(sum(amount_usd), 0) from costs where day = ?", (_utc_day(),)).fetchone()
+        return float(row[0] if row else 0.0)
+
+    def record_spend(self, amount_usd: float, note: str = "") -> None:
+        if amount_usd < 0:
+            raise ValueError("spend amount must be non-negative")
+        self.db.execute(
+            "insert into costs (day, amount_usd, note, created_at) values (?,?,?,?)",
+            (_utc_day(), amount_usd, note, _now()),
+        )
+        self.db.commit()
 
 
 class RunAlreadySucceeded(Exception):

@@ -1,7 +1,7 @@
 # 006 · Worker foundation: API client, guards, fetch, backups
 
 ## Status
-not_started
+done
 
 ## Linear
 TBD
@@ -35,9 +35,9 @@ Out:
 - Research logic (011), selection (020).
 
 ## Acceptance criteria
-- [ ] A job interrupted mid-way resumes from its checkpoint (test).
-- [ ] Fetch refuses a host not on the allow-list with a clear error.
-- [ ] Cost cap exceeded → job stops, records failure, exits non-zero.
+- [x] A job interrupted mid-way resumes from its checkpoint (test).
+- [x] Fetch refuses a host not on the allow-list with a clear error.
+- [x] Cost cap exceeded → job stops, records failure, exits non-zero.
 
 ## Verification
 - `cd apps/worker && uv run pytest && uv run ruff check src tests && uv run mypy`
