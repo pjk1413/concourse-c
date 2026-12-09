@@ -1,6 +1,6 @@
 # Manual Firebase Hosting deploy for apps/web and apps/tower.
 # Requires GitHub Environment "production" with a required reviewer.
-# Does not create GCP/Firebase projects or secrets — those are Patrick (PRO-1075 escalate).
+# Does not create GCP/Firebase projects or secrets — those are Patrick (Escalate).
 name: deploy-hosting
 on:
   workflow_dispatch:

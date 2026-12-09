@@ -1,6 +1,6 @@
 # Manual Cloud Run deploy for apps/api via Workload Identity Federation.
 # Requires GitHub Environment "production" with a required reviewer.
-# Does not create GCP projects, service accounts, or secrets — those are Patrick (PRO-1075 escalate).
+# Does not create GCP projects, service accounts, or secrets — those are Patrick (Escalate).
 name: deploy-api
 on:
   workflow_dispatch:

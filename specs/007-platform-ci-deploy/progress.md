@@ -37,3 +37,7 @@ Also: YAML parse of three workflows OK; `firebase.json` / `.firebaserc` JSON OK.
 ### Next
 
 PR review + Patrick configures production environment / branch protection / GCP (human gates). Marked Status `done` in this PR.
+
+## 2026-12-09 — agent (follow-up)
+
+Patrick: do not use Linear for Concourse C. Set `## Linear` back to `TBD`. No further Linear updates. Idle on PR #1 for CI/code only.
