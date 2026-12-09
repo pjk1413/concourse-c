@@ -14,8 +14,16 @@
   "dependencies": {
     "@concourse/contracts": "workspace:*",
     "@hono/node-server": "^1.13.7",
+    "@supabase/supabase-js": "^2.120.0",
     "hono": "^4.6.12",
+    "jose": "^6.3.1",
     "zod": "^3.23.8"
   },
-  "devDependencies": { "@types/node": "^22.10.0", "esbuild": "^0.24.0", "tsx": "^4.19.2", "typescript": "^5.6.3", "vitest": "^2.1.4" }
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
 }

@@ -1,7 +1,7 @@
 # 003 · API foundation: Supabase repos, auth, errors, deploy
 
 ## Status
-in_progress (agent, 2026-12-09)
+done
 
 ## Linear
 TBD
@@ -40,9 +40,9 @@ Out:
 - Any domain beyond origins.
 
 ## Acceptance criteria
-- [ ] GET /v1/origins works against local Supabase seed.
-- [ ] Tests prove each auth guard rejects a missing, expired and wrong-role token.
-- [ ] No route returns a stack trace; all errors match ApiError.
+- [x] GET /v1/origins works against local Supabase seed.
+- [x] Tests prove each auth guard rejects a missing, expired and wrong-role token.
+- [x] No route returns a stack trace; all errors match ApiError.
 
 ## Verification
 - `./init.sh` passes (lint, typecheck, unit, structure).
