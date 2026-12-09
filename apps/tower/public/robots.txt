@@ -1,0 +1,3 @@
+# Tower is admin-only; keep crawlers out. firebase.json (site tower) is owned by spec 007.
+User-agent: *
+Disallow: /

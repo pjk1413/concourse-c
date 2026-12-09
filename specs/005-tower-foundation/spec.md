@@ -1,7 +1,7 @@
 # 005 · Tower foundation: admin sign-in with MFA, protected shell
 
 ## Status
-not_started
+done
 
 ## Linear
 TBD
@@ -34,9 +34,9 @@ Out:
 - Feature pages (010, 013, 021, 025, 027).
 
 ## Acceptance criteria
-- [ ] Without MFA a signed-in admin sees only the MFA enrolment screen.
-- [ ] A non-admin account sees 'Not authorised' and no data.
-- [ ] e2e covers both cases with a stubbed auth client.
+- [x] Without MFA a signed-in admin sees only the MFA enrolment screen.
+- [x] A non-admin account sees 'Not authorised' and no data.
+- [x] e2e covers both cases with a stubbed auth client.
 
 ## Verification
 - `./init.sh` passes (lint, typecheck, unit, structure).

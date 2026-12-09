@@ -1,5 +1,6 @@
 import { Notice } from '@concourse/ui';
 
+/** Shell placeholder. Daily rotation board is spec 021. */
 export default function RotationPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
@@ -10,7 +11,8 @@ export default function RotationPage() {
         Tower
       </h1>
       <Notice title="Not built yet.">
-        This is the shell. The rotation board is spec 021, the review queue is spec 013. Designs: the Tower page of the screens canvas.
+        This is the protected shell. The rotation board is spec 021; the review queue is spec 013. Designs: TowerRotation and TowerReview
+        (shell only).
       </Notice>
     </div>
   );
