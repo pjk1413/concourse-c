@@ -1,0 +1,36 @@
+/* Layout only; colours and type from @concourse/ui tokens. */
+body {
+  margin: 0;
+}
+.tower {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+}
+.tower-nav {
+  flex: 1 1 200px;
+  max-width: 240px;
+  padding: var(--space-4);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.tower-nav a {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.tower-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-4);
+}
+.tower-main {
+  flex: 999 1 560px;
+  min-width: 0;
+  padding: var(--space-6);
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Save your trip: sign in</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/concoursec/tokens.css">
+<link rel="stylesheet" href="ds/concoursec/bundle.css">
+<script src="ds/concoursec/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--amber-text)}a:hover{color:var(--amber-strong)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 390px; height: 844px; box-sizing: border-box; background: var(--board); color: var(--ink); font-family: var(--font-sans); display: flex; flex-direction: column;">
+  <div style="display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 var(--space-4); border-bottom: 1px solid var(--line);">
+    <a href="TripDetail.dc.html" class="body-strong" style="text-decoration: none;">← Back</a>
+    <span class="label" style="color: var(--ink-muted);">Save trip</span>
+    <span style="width: 48px;"></span>
+  </div>
+
+  <main style="padding: var(--space-6) var(--space-4); display: flex; flex-direction: column; gap: var(--space-5);">
+    <div style="display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--board-raised);">
+      <x-import component-from-global-scope="ConcourseC.SplitFlap" text="SAV" label="Savannah"></x-import>
+      <span style="display: flex; flex-direction: column;">
+        <span class="body-strong">Savannah · Dec 12–14</span>
+        <span class="body-s" style="color: var(--ink-muted);">Saved on this phone for now</span>
+      </span>
+    </div>
+
+    <sc-if value="{{isStart}}" hint-placeholder-val="{{yes}}">
+      <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <h1 class="title" style="margin: 0;">Keep it on every device</h1>
+          <p class="body" style="margin: 0; color: var(--ink-muted);">A free account keeps your saved trips, bookings and budget in one place. No password.</p>
+        </div>
+        <button type="button" class="cc-btn cc-btn-secondary cc-btn-block cc-btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"></circle><path d="M12 12h8"></path></svg>
+          Continue with Google
+        </button>
+        <div style="display: flex; align-items: center; gap: var(--space-3);" aria-hidden="true">
+          <span style="flex: 1; height: 1px; background: var(--line);"></span>
+          <span class="body-s" style="color: var(--ink-muted);">or</span>
+          <span style="flex: 1; height: 1px; background: var(--line);"></span>
+        </div>
+        <x-import component-from-global-scope="ConcourseC.Field" label="Email" type="email" placeholder="you@example.com" hint="We'll email you a 6-digit code."></x-import>
+        <x-import component-from-global-scope="ConcourseC.Button" variant="primary" size="lg" block="{{yes}}" on-click="{{toCode}}">Email me a code</x-import>
+        <a href="Today.dc.html" class="body-s" style="text-align: center; text-decoration: none;">Not now, keep browsing</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isCode}}" hint-placeholder-val="{{no}}">
+      <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+        <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <h1 class="title" style="margin: 0;">Check your email</h1>
+          <p class="body" style="margin: 0; color: var(--ink-muted);">We sent a 6-digit code to pat@example.com. It works for 10 minutes.</p>
+        </div>
+        <x-import component-from-global-scope="ConcourseC.Field" label="Code" inputmode="numeric" autocomplete="one-time-code" placeholder="000000"></x-import>
+        <x-import component-from-global-scope="ConcourseC.Button" variant="primary" size="lg" block="{{yes}}" href="MyTrips.dc.html">Verify and save</x-import>
+        <x-import component-from-global-scope="ConcourseC.Button" variant="ghost" block="{{yes}}" on-click="{{toStart}}">Use a different email</x-import>
+      </div>
+    </sc-if>
+
+    <p class="body-s" style="margin: 0; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: var(--space-4);">We don't send marketing unless you ask. You can export or delete your account at any time.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = (this.state && this.state.theme) || this.props.theme || 'light';
+    const step = (this.state && this.state.step) || 'start';
+    return {
+      theme,
+      setTheme: (t) => this.setState({ theme: t }),
+      yes: true,
+      no: false,
+      isStart: step === 'start',
+      isCode: step === 'code',
+      toCode: () => this.setState({ step: 'code' }),
+      toStart: () => this.setState({ step: 'start' })
+    };
+  }
+}
+</script>
+</body>
+</html>

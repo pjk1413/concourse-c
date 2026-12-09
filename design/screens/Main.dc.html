@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set your departure</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/concoursec/tokens.css">
+<link rel="stylesheet" href="ds/concoursec/bundle.css">
+<script src="ds/concoursec/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--amber-text)}a:hover{color:var(--amber-strong)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 390px; min-height: 1000px; box-sizing: border-box; background: var(--board); color: var(--ink); font-family: var(--font-sans); display: flex; flex-direction: column;">
+  <x-import component-from-global-scope="ConcourseC.AppHeader" links="{{navLinks}}" theme="{{theme}}" on-theme-change="{{setTheme}}"></x-import>
+
+  <section aria-label="Departure board" style="margin: var(--space-4); padding: var(--space-4); background: var(--board-sunken); border: 1px solid var(--line); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-3);">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span class="label" style="color: var(--ink-muted);">Departures · Today</span>
+      <span class="mono-s" style="color: var(--ink-muted);">Concourse C</span>
+    </div>
+    <x-import component-from-global-scope="ConcourseC.SplitFlap" text="WHERE TO?" size="lg" animate="{{yes}}" label="Where to?"></x-import>
+    <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <sc-for list="{{gates}}" as="g" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: var(--space-3);">
+          <x-import component-from-global-scope="ConcourseC.SplitFlap" text="{{g.gate}}"></x-import>
+          <x-import component-from-global-scope="ConcourseC.SplitFlap" text="· · ·" length="{{six}}" label="Hidden until you pick an airport"></x-import>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <main style="padding: 0 var(--space-4) var(--space-6); display: flex; flex-direction: column; gap: var(--space-5);">
+    <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <h1 class="title" style="margin: 0; font-size: 32px; line-height: 36px;">Three trips. Pick one.</h1>
+      <p class="body" style="margin: 0; color: var(--ink-muted);">Tell us where you fly from. Every morning we post three short getaways from your airport, each with a neighborhood to stay in and an honest price.</p>
+    </div>
+
+    <form style="display: flex; flex-direction: column; gap: var(--space-4);" aria-label="Your departure">
+      <x-import component-from-global-scope="ConcourseC.Field" label="Flying from" options="{{airports}}" default-value="STL"></x-import>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3);">
+        <x-import component-from-global-scope="ConcourseC.Field" label="Leave" type="date" default-value="2026-12-12"></x-import>
+        <x-import component-from-global-scope="ConcourseC.Field" label="Return" type="date" default-value="2026-12-14"></x-import>
+      </div>
+      <x-import component-from-global-scope="ConcourseC.SegmentedControl" label="Travelers" value="{{party}}" options="{{partyOptions}}" on-change="{{setParty}}"></x-import>
+      <p class="body-s" style="margin: 0; color: var(--ink-muted);">2 or 3 nights work best. One room, queen bed or larger.</p>
+      <x-import component-from-global-scope="ConcourseC.Button" variant="primary" size="lg" block="{{yes}}" href="Today.dc.html">Show my three</x-import>
+    </form>
+
+    <ul class="body-s" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-2); color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: var(--space-4);">
+      <li>No account needed to look around.</li>
+      <li>We never take payment. You book with the partner you choose.</li>
+      <li>New board every morning, 6 AM your time.</li>
+    </ul>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = (this.state && this.state.theme) || this.props.theme || 'light';
+    return {
+      theme,
+      setTheme: (t) => this.setState({ theme: t }),
+      yes: true,
+      six: 6,
+      gates: [{ gate: 'C1' }, { gate: 'C2' }, { gate: 'C3' }],
+      navLinks: [{ href: 'Main.dc.html', label: 'Today', current: true }, { href: 'MyTrips.dc.html', label: 'My Trips' }],
+      airports: [
+        { value: 'STL', label: 'St. Louis (STL)' },
+        { value: 'MCI', label: 'Kansas City (MCI)' },
+        { value: 'ORD', label: 'Chicago O’Hare (ORD)' },
+        { value: 'DEN', label: 'Denver (DEN)' }
+      ],
+      party: (this.state && this.state.party) || '2',
+      partyOptions: [{ value: '1', label: '1 adult' }, { value: '2', label: '2 adults' }],
+      setParty: (v) => this.setState({ party: v })
+    };
+  }
+}
+</script>
+</body>
+</html>

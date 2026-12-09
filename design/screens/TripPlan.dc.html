@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trip plan: Savannah</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/concoursec/tokens.css">
+<link rel="stylesheet" href="ds/concoursec/bundle.css">
+<script src="ds/concoursec/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--amber-text)}a:hover{color:var(--amber-strong)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 390px; min-height: 1640px; box-sizing: border-box; background: var(--board); color: var(--ink); font-family: var(--font-sans); display: flex; flex-direction: column;">
+  <x-import component-from-global-scope="ConcourseC.AppHeader" links="{{navLinks}}" theme="{{theme}}" on-theme-change="{{setTheme}}"></x-import>
+
+  <main style="padding: var(--space-4) var(--space-4) var(--space-7); display: flex; flex-direction: column; gap: var(--space-5);">
+    <a href="MyTrips.dc.html" class="body-s" style="text-decoration: none; font-weight: 600;">← My Trips</a>
+
+    <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <h1 class="display-l" style="margin: 0;">Savannah</h1>
+      <p class="body" style="margin: 0; color: var(--ink-muted);">Fri Dec 12 – Sun Dec 14 · 2 adults · Historic District</p>
+    </div>
+
+    <sc-if value="{{askBooked}}" hint-placeholder-val="{{yes}}">
+      <div style="display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--amber-soft); border-radius: var(--radius-md);">
+        <span class="body-strong">Did you book the ghost walk?</span>
+        <span class="body-s">You opened Viator yesterday. We only mark it booked when you say so.</span>
+        <div style="display: flex; gap: var(--space-2);">
+          <x-import component-from-global-scope="ConcourseC.Button" variant="primary" on-click="{{markBooked}}">Yes, I booked</x-import>
+          <x-import component-from-global-scope="ConcourseC.Button" variant="secondary" on-click="{{dismiss}}">Not yet</x-import>
+        </div>
+      </div>
+    </sc-if>
+
+    <section style="display: flex; flex-direction: column;">
+      <h2 class="headline" style="margin: 0 0 var(--space-2);">Itinerary</h2>
+      <span class="label" style="color: var(--amber-text); padding-top: var(--space-3);">Fri Dec 12</span>
+      <x-import component-from-global-scope="ConcourseC.ItineraryItem" time="7:10" title="STL → SAV" detail="Conf. in your email · added by you" status="booked" amount="{{f296}}"></x-import>
+      <x-import component-from-global-scope="ConcourseC.ItineraryItem" time="3:00" title="The Marshall House, check in" detail="2 nights · Expedia" status="booked" amount="{{f332}}"></x-import>
+      <x-import component-from-global-scope="ConcourseC.ItineraryItem" time="8:00" title="Evening ghost walk" detail="Colonial Park · Viator" status="{{walkStatus}}" amount="{{f56}}"></x-import>
+      <span class="label" style="color: var(--amber-text); padding-top: var(--space-4);">Sat Dec 13</span>
+      <x-import component-from-global-scope="ConcourseC.ItineraryItem" time="10:00" title="Forsyth Park and the squares" detail="Self-guided, free" status="saved"></x-import>
+      <x-import component-from-global-scope="ConcourseC.ItineraryItem" time="7:30" title="Dinner, Starland" detail="Your note: try the food trucks" status="saved" amount="{{f72}}"></x-import>
+      <span class="label" style="color: var(--amber-text); padding-top: var(--space-4);">Sun Dec 14</span>
+      <x-import component-from-global-scope="ConcourseC.ItineraryItem" time="5:40" title="SAV → STL" detail="Same booking as Friday" status="booked"></x-import>
+    </section>
+
+    <section aria-label="Budget" style="display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--board-raised);">
+      <h2 class="headline" style="margin: 0;">Budget</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3);">
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span class="label" style="color: var(--ink-muted);">Planned</span>
+          <span class="price">$740</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <span class="label" style="color: var(--ink-muted);">Spent so far</span>
+          <span class="price">{{spent}}</span>
+        </div>
+      </div>
+      <span class="body-s" style="color: var(--ink-muted);">Hotel came in $16 over the estimate. Amounts are what you entered; we don't see partner receipts.</span>
+    </section>
+
+    <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <x-import component-from-global-scope="ConcourseC.Button" variant="secondary" block="{{yes}}">Add a reservation</x-import>
+      <x-import component-from-global-scope="ConcourseC.Button" variant="secondary" block="{{yes}}">Add to calendar (.ics)</x-import>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = (this.state && this.state.theme) || this.props.theme || 'light';
+    const s = this.state || {};
+    const booked = !!s.walkBooked;
+    return {
+      theme,
+      setTheme: (t) => this.setState({ theme: t }),
+      yes: true,
+      navLinks: [{ href: 'Today.dc.html', label: 'Today' }, { href: 'MyTrips.dc.html', label: 'My Trips', current: true }],
+      askBooked: !booked && !s.dismissed,
+      walkStatus: booked ? 'booked' : 'clicked',
+      spent: booked ? '$684' : '$628',
+      f296: 296, f332: 332, f56: 56, f72: 72,
+      markBooked: () => this.setState({ walkBooked: true }),
+      dismiss: () => this.setState({ dismissed: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

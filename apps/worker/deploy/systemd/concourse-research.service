@@ -1,0 +1,16 @@
+# Installed by: sudo cp deploy/systemd/* /etc/systemd/system && sudo systemctl enable --now concourse-research.timer
+[Unit]
+Description=Concourse C research job
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=concourse
+WorkingDirectory=/opt/concourse-c/apps/worker
+EnvironmentFile=/etc/concourse/worker.env
+ExecStart=/opt/concourse-c/apps/worker/.venv/bin/concourse-worker run validate_seed
+TimeoutStartSec=2h
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/concourse-worker

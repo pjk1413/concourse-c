@@ -1,0 +1,33 @@
+{
+  "$ref": "#/definitions/Origin",
+  "definitions": {
+    "Origin": {
+      "type": "object",
+      "properties": {
+        "iata": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeZone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "iata",
+        "city",
+        "timeZone",
+        "enabled"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

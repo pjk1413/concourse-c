@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tower: research review</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/concoursec/tokens.css">
+<link rel="stylesheet" href="ds/concoursec/bundle.css">
+<script src="ds/concoursec/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--amber-text)}a:hover{color:var(--amber-strong)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 100%; min-height: 900px; box-sizing: border-box; background: var(--board); color: var(--ink); font-family: var(--font-sans); display: flex; flex-wrap: wrap;">
+  <nav aria-label="Tower" style="flex: 1 1 200px; max-width: 240px; box-sizing: border-box; padding: var(--space-4); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: var(--space-1);">
+    <span style="display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3) var(--space-4);">
+      <span class="cc-wordmark-gate" aria-hidden="true">C</span>
+      <span class="body-strong">Tower</span>
+    </span>
+    <a href="TowerRotation.dc.html" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Daily rotation</a>
+    <a href="TowerReview.dc.html" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink);background:var(--board-sunken);font-weight:600" aria-current="page">Review queue · 5</a>
+    <a href="#" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Destinations</a>
+    <a href="#" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Sources</a>
+    <a href="#" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Jobs and worker</a>
+    <a href="#" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Partner links</a>
+    <a href="#" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Origins</a>
+    <div style="margin-top: var(--space-4); padding: 0 var(--space-3);"><x-import component-from-global-scope="ConcourseC.ThemeToggle" theme="{{theme}}" on-change="{{setTheme}}"></x-import></div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-5); max-width: 960px;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-3);">
+      <div style="display: flex; flex-direction: column; gap: var(--space-1);">
+        <span class="label" style="color: var(--ink-muted);">Review queue</span>
+        <h1 class="title" style="margin: 0;">{{countLabel}}</h1>
+        <span class="body-s" style="color: var(--ink-muted);">From last night's research run (3 destinations, 74 min). Approve publishes the revision; Reject keeps what's live.</span>
+      </div>
+      <div style="width: 320px; max-width: 100%;">
+        <x-import component-from-global-scope="ConcourseC.SegmentedControl" label="Show" value="{{filter}}" options="{{filters}}" on-change="{{setFilter}}"></x-import>
+      </div>
+    </div>
+
+    <sc-if value="{{empty}}" hint-placeholder-val="{{no}}">
+      <x-import component-from-global-scope="ConcourseC.Notice" title="Queue clear.">Nothing waiting. The next research run starts at 02:00 local.</x-import>
+    </sc-if>
+
+    <sc-for list="{{items}}" as="i" hint-placeholder-count="4">
+      <x-import component-from-global-scope="ConcourseC.ReviewRow" kind="{{i.kind}}" subject="{{i.subject}}" source="{{i.source}}" confidence="{{i.confidence}}" before="{{i.before}}" after="{{i.after}}" on-approve="{{i.done}}" on-reject="{{i.done}}"></x-import>
+    </sc-for>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = (this.state && this.state.theme) || this.props.theme || 'light';
+    const s = this.state || {};
+    const done = s.done || {};
+    const filter = s.filter || 'all';
+    const all = [
+      { id: 1, group: 'content', kind: 'Neighborhood', subject: 'Savannah · Starland District', source: 'visitsavannah.com · fetched 06:12 UTC', confidence: 0.82,
+        before: 'Quiet residential area south of Forsyth Park.', after: 'Murals, Starland Yard food trucks and Victorian homes, 15 min walk south of Forsyth Park.' },
+      { id: 2, group: 'content', kind: 'Closure', subject: 'Denver · Union Station food hall vendor', source: 'venue site + 2 listings · fetched 05:48 UTC', confidence: 0.64,
+        before: 'Open daily 7 AM – 10 PM.', after: 'Marked permanently closed by venue site; listings disagree. Remove from Denver dining ideas.' },
+      { id: 3, group: 'content', kind: 'Quality gate', subject: 'Asheville · arrival guidance', source: 'flyavl.com, ashevillenc.gov · fetched 05:20 UTC', confidence: 0.77,
+        before: '', after: 'AVL to downtown: about 20 min by car; ART bus route S3 runs hourly. Rideshare available at the curb.' },
+      { id: 4, group: 'rotation', kind: 'Daily trio', subject: 'DEN · Dec 10 · slot C3', source: 'selection run r-2026-12-10-0412 · score 0.71', confidence: 0.71,
+        before: '— (no eligible destination)', after: 'Santa Fe, Railyard District · 2 nights · estimate band from Nov fares' },
+      { id: 5, group: 'links', kind: 'Partner link', subject: 'Expedia hotel deep link · New Orleans', source: 'link QA 03:40 UTC · HTTP 302 → search page', confidence: 0.9,
+        before: 'Lands on hotel search with dates', after: 'Lands on search without dates: disable link, fall back to Aviasales hotel search' }
+    ];
+    const items = all
+      .filter((i) => !done[i.id] && (filter === 'all' || i.group === filter))
+      .map((i) => Object.assign({}, i, { done: () => this.setState({ done: Object.assign({}, done, { [i.id]: true }) }) }));
+    return {
+      theme,
+      setTheme: (t) => this.setState({ theme: t }),
+      no: false,
+      items,
+      empty: items.length === 0,
+      countLabel: items.length + (items.length === 1 ? ' item to review' : ' items to review'),
+      filter,
+      filters: [{ value: 'all', label: 'All' }, { value: 'content', label: 'Content' }, { value: 'rotation', label: 'Rotation' }, { value: 'links', label: 'Links' }],
+      setFilter: (v) => this.setState({ filter: v })
+    };
+  }
+}
+</script>
+</body>
+</html>

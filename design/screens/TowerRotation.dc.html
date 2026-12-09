@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tower: daily rotation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/concoursec/tokens.css">
+<link rel="stylesheet" href="ds/concoursec/bundle.css">
+<script src="ds/concoursec/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--amber-text)}a:hover{color:var(--amber-strong)}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 100%; min-height: 900px; box-sizing: border-box; background: var(--board); color: var(--ink); font-family: var(--font-sans); display: flex; flex-wrap: wrap;">
+  <nav aria-label="Tower" style="flex: 1 1 200px; max-width: 240px; box-sizing: border-box; padding: var(--space-4); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: var(--space-1);">
+    <span style="display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3) var(--space-4);">
+      <span class="cc-wordmark-gate" aria-hidden="true">C</span>
+      <span class="body-strong">Tower</span>
+    </span>
+    <a href="TowerRotation.dc.html" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink);background:var(--board-sunken);font-weight:600" aria-current="page">Daily rotation</a>
+    <a href="TowerReview.dc.html" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Review queue · 5</a>
+    <a href="#" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Destinations</a>
+    <a href="#" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Sources</a>
+    <a href="#" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Jobs and worker</a>
+    <a href="#" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Partner links</a>
+    <a href="#" class="body-s" style="display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--ink-muted);font-weight:600">Origins</a>
+    <div style="margin-top: var(--space-4); padding: 0 var(--space-3);"><x-import component-from-global-scope="ConcourseC.ThemeToggle" theme="{{theme}}" on-change="{{setTheme}}"></x-import></div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-5);">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-3);">
+      <div style="display: flex; flex-direction: column; gap: var(--space-1);">
+        <span class="label" style="color: var(--ink-muted);">Daily rotation</span>
+        <h1 class="title" style="margin: 0;">Wed Dec 10 manifests</h1>
+      </div>
+      <div style="display: flex; gap: var(--space-2);">
+        <x-import component-from-global-scope="ConcourseC.Button" variant="secondary">Rerun selection</x-import>
+        <x-import component-from-global-scope="ConcourseC.Button" variant="primary">Publish 8 ready</x-import>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3);">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--board-raised);">
+          <span class="label" style="color: var(--ink-muted);">{{s.label}}</span>
+          <span class="price">{{s.value}}</span>
+          <span class="mono-s" style="color: var(--ink-muted);">{{s.note}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <x-import component-from-global-scope="ConcourseC.Notice" tone="warning" title="DEN has only 2 eligible destinations.">Asheville failed the quality gate (no verified arrival guidance). Approve the research item or pick a replacement before 05:00 MT.</x-import>
+
+    <div style="overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md);">
+      <table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px;">
+        <thead>
+          <tr class="label" style="color: var(--ink-muted);">
+            <th scope="col">Origin</th><th scope="col">Publishes</th><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C3</th><th scope="col">Prices</th><th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+            <tr>
+              <td><x-import component-from-global-scope="ConcourseC.SplitFlap" text="{{r.o}}"></x-import></td>
+              <td class="mono-s">{{r.at}}</td>
+              <td>{{r.c1}}</td><td>{{r.c2}}</td><td>{{r.c3}}</td>
+              <td class="mono-s">{{r.prices}}</td>
+              <td><x-import component-from-global-scope="ConcourseC.Badge" tone="{{r.tone}}" dot="{{yes}}">{{r.status}}</x-import></td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+    <p class="mono-s" style="margin: 0; color: var(--ink-muted);">Manifests are immutable once published: (origin, local date) is the key. Replacing a slot creates version 2 and needs approval.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = (this.state && this.state.theme) || this.props.theme || 'light';
+    const row = (o, at, c1, c2, c3, prices, status, tone) => ({ o, at, c1, c2, c3, prices, status, tone });
+    return {
+      theme,
+      setTheme: (t) => this.setState({ theme: t }),
+      yes: true,
+      stats: [
+        { label: 'Worker', value: 'Online', note: 'heartbeat 04:12 UTC' },
+        { label: 'Ready', value: '8 / 10', note: 'origins with 3 valid slots' },
+        { label: 'Price coverage', value: '19 / 30', note: 'slots with live or estimate' },
+        { label: 'Broken links', value: '0', note: 'link QA 03:40 UTC' }
+      ],
+      rows: [
+        row('STL', '05:00 CT', 'Savannah', 'Denver', 'New Orleans', '2 live · 1 est', 'Ready', 'live'),
+        row('MCI', '05:00 CT', 'Nashville', 'Santa Fe', 'Charleston', '1 live · 1 est', 'Ready', 'live'),
+        row('ORD', '05:00 CT', 'Asheville', 'Portland, ME', 'Austin', '3 est', 'Ready', 'live'),
+        row('DEN', '05:00 MT', 'Tucson', 'San Diego', '—', '1 live', 'Needs a slot', 'danger'),
+        row('DFW', '05:00 CT', 'Savannah', 'Santa Fe', 'Chicago', '2 live', 'Ready', 'live'),
+        row('ATL', '05:00 ET', 'New Orleans', 'Nashville', 'Washington', '—', 'Ready, no prices', 'neutral'),
+        row('MSP', '05:00 CT', 'Milwaukee', 'Denver', 'Austin', '1 est', 'Ready', 'live'),
+        row('BNA', '05:00 CT', 'Savannah', 'Asheville', 'New Orleans', '2 est', 'Ready', 'live'),
+        row('PHX', '05:00 MST', 'San Diego', 'Santa Fe', 'Denver', '3 live', 'Ready', 'live'),
+        row('IND', '05:00 ET', 'Chicago', 'Nashville', 'Charleston', '—', 'Published v1', 'amber')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

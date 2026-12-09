@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Trips</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/concoursec/tokens.css">
+<link rel="stylesheet" href="ds/concoursec/bundle.css">
+<script src="ds/concoursec/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--amber-text)}a:hover{color:var(--amber-strong)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 390px; min-height: 980px; box-sizing: border-box; background: var(--board); color: var(--ink); font-family: var(--font-sans); display: flex; flex-direction: column;">
+  <x-import component-from-global-scope="ConcourseC.AppHeader" links="{{navLinks}}" theme="{{theme}}" on-theme-change="{{setTheme}}"></x-import>
+
+  <main style="padding: var(--space-5) var(--space-4) var(--space-6); display: flex; flex-direction: column; gap: var(--space-5);">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-3);">
+      <h1 class="title" style="margin: 0;">My Trips</h1>
+      <span class="body-s" style="color: var(--ink-muted);">pat@example.com</span>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: var(--space-3);">
+      <span class="label" style="color: var(--ink-muted);">Coming up</span>
+      <a href="TripPlan.dc.html" style="display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--board-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); text-decoration: none; color: var(--ink);">
+        <span style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-2);">
+          <span style="display: flex; gap: var(--space-2); align-items: center;">
+            <x-import component-from-global-scope="ConcourseC.SplitFlap" text="STL"></x-import>
+            <span style="color: var(--ink-muted); font-family: var(--font-mono);" aria-hidden="true">→</span>
+            <x-import component-from-global-scope="ConcourseC.SplitFlap" text="SAV"></x-import>
+          </span>
+          <x-import component-from-global-scope="ConcourseC.Badge" tone="amber">In 3 days</x-import>
+        </span>
+        <span style="display: flex; flex-direction: column; gap: 2px;">
+          <span class="headline">Savannah</span>
+          <span class="body-s" style="color: var(--ink-muted);">Fri Dec 12 – Sun Dec 14 · 2 adults</span>
+        </span>
+        <span style="display: flex; flex-direction: column; gap: var(--space-2);">
+          <span style="display: flex; justify-content: space-between;" class="body-s">
+            <span>2 of 3 booked</span>
+            <span style="font-family: var(--font-mono);">$628 of $740 planned</span>
+          </span>
+          <span style="display: block; height: 6px; border-radius: var(--radius-pill); background: var(--board-sunken); overflow: hidden;">
+            <span style="display: block; width: 66%; height: 100%; background: var(--amber);"></span>
+          </span>
+        </span>
+      </a>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: var(--space-3);">
+      <span class="label" style="color: var(--ink-muted);">Saved ideas</span>
+      <sc-for list="{{ideas}}" as="i" hint-placeholder-count="2">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md);">
+          <span style="display: flex; flex-direction: column;">
+            <span class="body-strong">{{i.city}}</span>
+            <span class="body-s" style="color: var(--ink-muted);">{{i.detail}}</span>
+          </span>
+          <x-import component-from-global-scope="ConcourseC.Button" variant="ghost">Plan</x-import>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: var(--space-3);">
+      <span class="label" style="color: var(--ink-muted);">Your airports</span>
+      <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+        <x-import component-from-global-scope="ConcourseC.Badge" tone="amber">STL · home</x-import>
+        <x-import component-from-global-scope="ConcourseC.Badge">MCI</x-import>
+        <x-import component-from-global-scope="ConcourseC.Button" variant="ghost">+ Add</x-import>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: var(--space-2); border-top: 1px solid var(--line); padding-top: var(--space-4);">
+      <span class="label" style="color: var(--ink-muted);">Past</span>
+      <span class="body-s" style="color: var(--ink-muted);">Trips move here after you get home.</span>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = (this.state && this.state.theme) || this.props.theme || 'light';
+    return {
+      theme,
+      setTheme: (t) => this.setState({ theme: t }),
+      navLinks: [{ href: 'Today.dc.html', label: 'Today' }, { href: 'MyTrips.dc.html', label: 'My Trips', current: true }],
+      ideas: [
+        { city: 'Denver', detail: 'Saved Dec 9 · from STL · 2 nights' },
+        { city: 'New Orleans', detail: 'Saved Dec 3 · from STL · 3 nights' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

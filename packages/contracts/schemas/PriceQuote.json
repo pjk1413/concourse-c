@@ -1,0 +1,98 @@
+{
+  "$ref": "#/definitions/PriceQuote",
+  "definitions": {
+    "PriceQuote": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "includes": {
+              "type": "string",
+              "minLength": 1
+            },
+            "checkedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "state": {
+              "type": "string",
+              "const": "live"
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "expiresAt": {
+              "$ref": "#/definitions/PriceQuote/anyOf/0/properties/checkedAt"
+            }
+          },
+          "required": [
+            "source",
+            "includes",
+            "checkedAt",
+            "state",
+            "total",
+            "expiresAt"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "source": {
+              "$ref": "#/definitions/PriceQuote/anyOf/0/properties/source"
+            },
+            "includes": {
+              "$ref": "#/definitions/PriceQuote/anyOf/0/properties/includes"
+            },
+            "checkedAt": {
+              "$ref": "#/definitions/PriceQuote/anyOf/0/properties/checkedAt"
+            },
+            "state": {
+              "type": "string",
+              "const": "estimate"
+            },
+            "low": {
+              "$ref": "#/definitions/PriceQuote/anyOf/0/properties/total"
+            },
+            "high": {
+              "$ref": "#/definitions/PriceQuote/anyOf/0/properties/total"
+            },
+            "basis": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "source",
+            "includes",
+            "checkedAt",
+            "state",
+            "low",
+            "high",
+            "basis"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "const": "unavailable"
+            }
+          },
+          "required": [
+            "state"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

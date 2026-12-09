@@ -1,0 +1,38 @@
+{
+  "$ref": "#/definitions/Neighborhood",
+  "definitions": {
+    "Neighborhood": {
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "destination": {
+          "$ref": "#/definitions/Neighborhood/properties/slug"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280
+        },
+        "recommended": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "slug",
+        "destination",
+        "name",
+        "summary",
+        "recommended"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

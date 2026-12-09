@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today's three</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/concoursec/tokens.css">
+<link rel="stylesheet" href="ds/concoursec/bundle.css">
+<script src="ds/concoursec/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--amber-text)}a:hover{color:var(--amber-strong)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 390px; min-height: 1760px; box-sizing: border-box; background: var(--board); color: var(--ink); font-family: var(--font-sans); display: flex; flex-direction: column;">
+  <x-import component-from-global-scope="ConcourseC.AppHeader" links="{{navLinks}}" theme="{{theme}}" on-theme-change="{{setTheme}}"></x-import>
+
+  <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-3) var(--space-4) 0; padding: var(--space-3) var(--space-4); background: var(--board-sunken); border: 1px solid var(--line); border-radius: var(--radius-md); text-decoration: none; color: var(--ink);">
+    <span style="display: flex; flex-direction: column; gap: 2px;">
+      <span class="body-strong">STL · Dec 12–14 · 2 adults</span>
+      <span class="body-s" style="color: var(--ink-muted);">2 nights, one room</span>
+    </span>
+    <span class="body-strong" style="color: var(--amber-text);">Change</span>
+  </a>
+
+  <main style="padding: var(--space-5) var(--space-4) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4);">
+    <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <span class="label" style="color: var(--amber-text);">Departures · Tue Dec 9</span>
+      <h1 class="title" style="margin: 0;">Today from St. Louis</h1>
+      <p class="body-s" style="margin: 0; color: var(--ink-muted);">Posted 6:00 AM. These three stay put all day; prices refresh. New board tomorrow.</p>
+    </div>
+
+    <sc-for list="{{trips}}" as="t" hint-placeholder-count="3">
+      <x-import component-from-global-scope="ConcourseC.TripCard" slot="{{t.slot}}" origin="STL" destination="{{t.code}}" city="{{t.city}}" area="{{t.area}}" nights="{{t.nights}}" why="{{t.why}}" price="{{t.price}}" saved="{{t.saved}}" href="{{t.href}}" on-toggle-save="{{t.toggle}}"></x-import>
+    </sc-for>
+
+    <x-import component-from-global-scope="ConcourseC.Notice" title="Why these three?">An editor picked them from 30 destinations for distance, season, a good neighborhood to stay in and price. Nobody pays to be here.</x-import>
+
+    <x-import component-from-global-scope="ConcourseC.Notice" title="We earn a commission.">If you book through our partner links the partner pays us. It never changes the price you pay or which three you see.</x-import>
+
+    <div style="display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-2);">
+      <span class="label" style="color: var(--ink-muted);">Tomorrow</span>
+      <div style="display: flex; gap: var(--space-2); align-items: center;">
+        <x-import component-from-global-scope="ConcourseC.SplitFlap" text="C1"></x-import>
+        <x-import component-from-global-scope="ConcourseC.SplitFlap" text="?" length="{{six}}" label="Revealed tomorrow"></x-import>
+      </div>
+      <p class="body-s" style="margin: 0; color: var(--ink-muted);">Get tomorrow's three by email. One message a day, unsubscribe anytime.</p>
+      <x-import component-from-global-scope="ConcourseC.Button" variant="secondary" block="{{yes}}">Email me the board</x-import>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = (this.state && this.state.theme) || this.props.theme || 'light';
+    const saved = (this.state && this.state.saved) || {};
+    const toggle = (code) => () => this.setState({ saved: Object.assign({}, saved, { [code]: !saved[code] }) });
+    const trips = [
+      { slot: 1, code: 'SAV', city: 'Savannah', area: 'the Historic District', nights: 2,
+        why: 'Live oaks, squares you can walk in an afternoon, and 70° days this weekend.',
+        price: { state: 'live', amount: 612, includes: 'Flight + 2 nights, 2 adults', freshness: 'checked 9:42 AM' } },
+      { slot: 2, code: 'DEN', city: 'Denver', area: 'LoHi', nights: 2,
+        why: 'First snow on the Front Range, breweries a short walk from your room.',
+        price: { state: 'estimate', amount: 480, high: 690, includes: 'Flight + 2 nights', freshness: 'Nov fares, 2 sources' } },
+      { slot: 3, code: 'MSY', city: 'New Orleans', area: 'the Marigny', nights: 2,
+        why: 'Frenchmen Street music most nights and a quieter week before the holidays.',
+        price: { state: 'unavailable' } }
+    ];
+    return {
+      theme,
+      setTheme: (t) => this.setState({ theme: t }),
+      yes: true,
+      six: 6,
+      navLinks: [{ href: 'Today.dc.html', label: 'Today', current: true }, { href: 'MyTrips.dc.html', label: 'My Trips' }],
+      trips: trips.map((t) => Object.assign({}, t, {
+        saved: !!saved[t.code],
+        toggle: toggle(t.code),
+        href: t.slot === 1 ? 'TripDetail.dc.html' : undefined
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

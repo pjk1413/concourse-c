@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Fast checks before every commit. Full suite: ./init.sh. Bypass only with Patrick's OK.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$staged" ] && exit 0
+pnpm exec biome check --no-errors-on-unmatched $(echo "$staged" | grep -E '\.(ts|tsx|js|mjs|json|css)$' || true) 
+node tools/structure/check.mjs
+if echo "$staged" | grep -q '^apps/worker/'; then (cd apps/worker && uv run ruff check src tests && uv run ruff format --check src tests); fi
+if echo "$staged" | grep -qE '^packages/(ui|contracts|db)/'; then pnpm --filter "./packages/*" test >/dev/null; fi

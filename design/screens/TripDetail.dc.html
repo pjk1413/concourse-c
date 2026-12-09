@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trip detail: Savannah</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/concoursec/tokens.css">
+<link rel="stylesheet" href="ds/concoursec/bundle.css">
+<script src="ds/concoursec/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--amber-text)}a:hover{color:var(--amber-strong)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 390px; min-height: 2240px; box-sizing: border-box; background: var(--board); color: var(--ink); font-family: var(--font-sans); display: flex; flex-direction: column;">
+  <x-import component-from-global-scope="ConcourseC.AppHeader" links="{{navLinks}}" theme="{{theme}}" on-theme-change="{{setTheme}}"></x-import>
+
+  <main style="padding: var(--space-4) var(--space-4) var(--space-7); display: flex; flex-direction: column; gap: var(--space-6);">
+    <a href="Today.dc.html" class="body-s" style="text-decoration: none; font-weight: 600;">← Today's three</a>
+
+    <section style="display: flex; flex-direction: column; gap: var(--space-3);">
+      <div style="display: flex; align-items: center; gap: var(--space-2);">
+        <x-import component-from-global-scope="ConcourseC.SplitFlap" text="C1" label="Gate C1"></x-import>
+        <x-import component-from-global-scope="ConcourseC.SplitFlap" text="STL" label="St. Louis"></x-import>
+        <span style="color: var(--ink-muted); font-family: var(--font-mono);" aria-hidden="true">→</span>
+        <x-import component-from-global-scope="ConcourseC.SplitFlap" text="SAV" label="Savannah"></x-import>
+      </div>
+      <h1 class="display-l" style="margin: 0;">Savannah</h1>
+      <p class="body" style="margin: 0; color: var(--ink-muted);">Georgia · Fri Dec 12 – Sun Dec 14 · 2 adults</p>
+    </section>
+
+    <section aria-label="Price" style="display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--board-raised); border: 1px solid var(--line); border-radius: var(--radius-lg);">
+      <x-import component-from-global-scope="ConcourseC.PriceTag" state="live" amount="{{total}}" includes="Flight + 2 nights, 2 adults" freshness="checked 9:42 AM"></x-import>
+      <div style="display: flex; flex-direction: column; border-top: 1px solid var(--line);">
+        <sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+          <div style="display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line);">
+            <span style="display: flex; flex-direction: column;">
+              <span class="body-strong">{{l.what}}</span>
+              <span class="body-s" style="color: var(--ink-muted);">{{l.detail}}</span>
+            </span>
+            <span class="price" style="font-size: 16px; line-height: 24px;">{{l.amount}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p class="body-s" style="margin: 0; color: var(--ink-muted);">Taxes and mandatory fees included. Bags and resort fees, if any, are shown by the partner. Two separate bookings, not a package: the final price is the partner's.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <h2 class="headline" style="margin: 0;">Why now</h2>
+      <p class="body" style="margin: 0;">Mild December days, the squares lit for the holidays, and hotel rates that drop after Thanksgiving. Everything in the old city is walkable.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: var(--space-3);">
+      <h2 class="headline" style="margin: 0;">Where to stay</h2>
+      <div style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--amber); border-radius: var(--radius-lg); background: var(--amber-soft);">
+        <x-import component-from-global-scope="ConcourseC.Badge" tone="amber">Recommended</x-import>
+        <span class="body-strong">Historic District</span>
+        <span class="body-s">Between Forsyth Park and the river. Walk to dinner, the squares and the waterfront.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg);">
+        <span class="body-strong">Starland District</span>
+        <span class="body-s" style="color: var(--ink-muted);">Murals, food trucks and cheaper rooms, 15 minutes' walk south of the park.</span>
+      </div>
+    </section>
+
+    <section aria-label="Book with a partner" style="display: flex; flex-direction: column; gap: var(--space-3);">
+      <h2 class="headline" style="margin: 0;">Book it</h2>
+      <x-import component-from-global-scope="ConcourseC.Notice" title="We earn a commission.">The partner pays us if you book. Your price is the same either way.</x-import>
+      <x-import component-from-global-scope="ConcourseC.PartnerLink" kind="Hotel" partner="Expedia" note="Historic District, Dec 12–14, 2 adults filled in" href="Handoff.dc.html"></x-import>
+      <x-import component-from-global-scope="ConcourseC.PartnerLink" kind="Flights" partner="Aviasales" note="STL → SAV round trip, Dec 12–14, 2 adults" href="Handoff.dc.html"></x-import>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: var(--space-3);">
+      <h2 class="headline" style="margin: 0;">Getting around</h2>
+      <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+        <x-import component-from-global-scope="ConcourseC.Badge" tone="live">Car not needed</x-import>
+      </div>
+      <p class="body-s" style="margin: 0; color: var(--ink-muted);">From SAV, a taxi or rideshare to the Historic District takes about 20 minutes. Downtown, walk or use the free DOT shuttle.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <h2 class="headline" style="margin: 0;">While you're there</h2>
+      <sc-for list="{{things}}" as="t" hint-placeholder-count="3">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--line);">
+          <span style="display: flex; flex-direction: column;">
+            <span class="body-strong">{{t.name}}</span>
+            <span class="body-s" style="color: var(--ink-muted);">{{t.detail}}</span>
+          </span>
+          <x-import component-from-global-scope="ConcourseC.Badge" tone="{{t.tone}}">{{t.tag}}</x-import>
+        </div>
+      </sc-for>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3);">
+      <x-import component-from-global-scope="ConcourseC.Button" variant="secondary" href="SignIn.dc.html">Save trip</x-import>
+      <x-import component-from-global-scope="ConcourseC.Button" variant="secondary">Share</x-import>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":2240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = (this.state && this.state.theme) || this.props.theme || 'light';
+    return {
+      theme,
+      setTheme: (t) => this.setState({ theme: t }),
+      total: 612,
+      navLinks: [{ href: 'Today.dc.html', label: 'Today', current: true }, { href: 'MyTrips.dc.html', label: 'My Trips' }],
+      lines: [
+        { what: 'Round-trip flights', detail: '2 adults · 1 stop · from Aviasales partners', amount: '$296' },
+        { what: 'Hotel, 2 nights', detail: 'Historic District · from Expedia', amount: '$316' }
+      ],
+      things: [
+        { name: 'Forsyth Park and the squares', detail: 'Self-guided walk, any time', tag: 'Free', tone: 'neutral' },
+        { name: 'Evening ghost walk', detail: '90 min · from $28 · Viator', tag: 'Partner', tone: 'sky' },
+        { name: 'Bonaventure Cemetery', detail: '15 min drive east', tag: 'Free', tone: 'neutral' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

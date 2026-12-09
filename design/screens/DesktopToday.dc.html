@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today's three, desktop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/concoursec/tokens.css">
+<link rel="stylesheet" href="ds/concoursec/bundle.css">
+<script src="ds/concoursec/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--amber-text)}a:hover{color:var(--amber-strong)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 100%; min-height: 1100px; box-sizing: border-box; background: var(--board); color: var(--ink); font-family: var(--font-sans);">
+  <x-import component-from-global-scope="ConcourseC.AppHeader" links="{{navLinks}}" theme="{{theme}}" on-theme-change="{{setTheme}}"></x-import>
+
+  <main style="max-width: 1120px; margin: 0 auto; padding: var(--space-7) var(--space-5); display: flex; flex-direction: column; gap: var(--space-7);">
+    <section style="display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start;">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-4);">
+        <span class="label" style="color: var(--amber-text);">Departures · Tue Dec 9</span>
+        <h1 class="display-xl" style="margin: 0;">Three trips from St. Louis.</h1>
+        <p class="body" style="margin: 0; color: var(--ink-muted); max-width: 46ch;">Posted at 6:00 AM. The picks stay put all day; prices refresh. Change the dates or travelers and the budgets update.</p>
+        <form aria-label="Your departure" style="display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end;">
+          <div style="flex: 1 1 200px; min-width: 0;"><x-import component-from-global-scope="ConcourseC.Field" label="Flying from" options="{{airports}}" default-value="STL"></x-import></div>
+          <div style="flex: 1 1 150px; min-width: 0;"><x-import component-from-global-scope="ConcourseC.Field" label="Leave" type="date" default-value="2026-12-12"></x-import></div>
+          <div style="flex: 1 1 150px; min-width: 0;"><x-import component-from-global-scope="ConcourseC.Field" label="Return" type="date" default-value="2026-12-14"></x-import></div>
+          <div style="flex: 1 1 200px; min-width: 0;"><x-import component-from-global-scope="ConcourseC.SegmentedControl" label="Travelers" value="{{party}}" options="{{partyOptions}}" on-change="{{setParty}}"></x-import></div>
+        </form>
+      </div>
+
+      <div role="table" aria-label="Today's departure board" style="flex: 1 1 380px; min-width: 0; padding: var(--space-5); background: var(--board-sunken); border: 1px solid var(--line); border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: var(--space-3);">
+        <div role="row" style="display: grid; grid-template-columns: 56px 64px minmax(0, 1fr) 96px; gap: var(--space-3);">
+          <span role="columnheader" class="label" style="color: var(--ink-muted);">Gate</span>
+          <span role="columnheader" class="label" style="color: var(--ink-muted);">To</span>
+          <span role="columnheader" class="label" style="color: var(--ink-muted);">City</span>
+          <span role="columnheader" class="label" style="color: var(--ink-muted); text-align: right;">Total</span>
+        </div>
+        <sc-for list="{{trips}}" as="t" hint-placeholder-count="3">
+          <div role="row" style="display: grid; grid-template-columns: 56px 64px minmax(0, 1fr) 96px; gap: var(--space-3); align-items: center;">
+            <span role="cell"><x-import component-from-global-scope="ConcourseC.SplitFlap" text="{{t.gate}}"></x-import></span>
+            <span role="cell"><x-import component-from-global-scope="ConcourseC.SplitFlap" text="{{t.code}}"></x-import></span>
+            <span role="cell" class="body-strong" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{t.city}}</span>
+            <span role="cell" class="mono-s" style="text-align: right; font-size: 14px; color: var(--ink);">{{t.board}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="Today's three" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-5);">
+      <sc-for list="{{trips}}" as="t" hint-placeholder-count="3">
+        <x-import component-from-global-scope="ConcourseC.TripCard" slot="{{t.slot}}" origin="STL" destination="{{t.code}}" city="{{t.city}}" area="{{t.area}}" nights="{{t.nights}}" why="{{t.why}}" price="{{t.price}}" href="{{t.href}}"></x-import>
+      </sc-for>
+    </section>
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-5); border-top: 1px solid var(--line); padding-top: var(--space-5);">
+      <x-import component-from-global-scope="ConcourseC.Notice" title="Why these three?">An editor picked them from 30 destinations for distance, season, a good place to stay and price. Nobody pays to be here.</x-import>
+      <x-import component-from-global-scope="ConcourseC.Notice" title="We earn a commission.">Partners pay us when you book through our links. It never changes your price or which three you see.</x-import>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = (this.state && this.state.theme) || this.props.theme || 'light';
+    return {
+      theme,
+      setTheme: (t) => this.setState({ theme: t }),
+      navLinks: [{ href: 'DesktopToday.dc.html', label: 'Today', current: true }, { href: 'MyTrips.dc.html', label: 'My Trips' }],
+      airports: [
+        { value: 'STL', label: 'St. Louis (STL)' },
+        { value: 'MCI', label: 'Kansas City (MCI)' },
+        { value: 'ORD', label: 'Chicago O’Hare (ORD)' }
+      ],
+      party: (this.state && this.state.party) || '2',
+      partyOptions: [{ value: '1', label: '1 adult' }, { value: '2', label: '2 adults' }],
+      setParty: (v) => this.setState({ party: v }),
+      trips: [
+        { slot: 1, gate: 'C1', code: 'SAV', city: 'Savannah', area: 'the Historic District', nights: 2, board: '$612',
+          why: 'Live oaks, squares you can walk in an afternoon, and 70° days this weekend.', href: 'TripDetail.dc.html',
+          price: { state: 'live', amount: 612, includes: 'Flight + 2 nights, 2 adults', freshness: 'checked 9:42 AM' } },
+        { slot: 2, gate: 'C2', code: 'DEN', city: 'Denver', area: 'LoHi', nights: 2, board: '~$480–690',
+          why: 'First snow on the Front Range, breweries a short walk from your room.',
+          price: { state: 'estimate', amount: 480, high: 690, includes: 'Flight + 2 nights', freshness: 'Nov fares, 2 sources' } },
+        { slot: 3, gate: 'C3', code: 'MSY', city: 'New Orleans', area: 'the Marigny', nights: 2, board: 'Check',
+          why: 'Frenchmen Street music most nights and a quieter week before the holidays.',
+          price: { state: 'unavailable' } }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

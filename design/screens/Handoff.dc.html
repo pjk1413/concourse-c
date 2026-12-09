@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partner handoff</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/concoursec/tokens.css">
+<link rel="stylesheet" href="ds/concoursec/bundle.css">
+<script src="ds/concoursec/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--amber-text)}a:hover{color:var(--amber-strong)}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--board); color: var(--ink); font-family: var(--font-sans);">
+  <div aria-hidden="true" style="padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); opacity: .6;">
+    <span class="label" style="color: var(--amber-text);">Book it</span>
+    <h1 class="display-l" style="margin: 0;">Savannah</h1>
+    <div style="height: 88px; border: 1px solid var(--line); border-radius: var(--radius-md);"></div>
+    <div style="height: 88px; border: 1px solid var(--line); border-radius: var(--radius-md);"></div>
+  </div>
+  <div style="position: absolute; inset: 0; background: var(--scrim);"></div>
+
+  <section role="dialog" aria-modal="true" aria-labelledby="handoff-title" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: var(--space-5) var(--space-4) var(--space-6); background: var(--board-raised); border-top: 1px solid var(--line); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet); display: flex; flex-direction: column; gap: var(--space-4);">
+    <div style="width: 40px; height: 4px; border-radius: var(--radius-pill); background: var(--line-strong); align-self: center;" aria-hidden="true"></div>
+    <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <span class="label" style="color: var(--sky);">Hotel · Partner site</span>
+      <h2 id="handoff-title" class="title" style="margin: 0;">You're heading to Expedia</h2>
+      <p class="body" style="margin: 0; color: var(--ink-muted);">Expedia shows the final price and takes payment. Changes and refunds are theirs too. We never see your card.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--board-sunken); border-radius: var(--radius-md);">
+      <span class="label" style="color: var(--ink-muted);">We'll fill in</span>
+      <sc-for list="{{carried}}" as="c" hint-placeholder-count="3">
+        <div style="display: flex; gap: var(--space-2); align-items: baseline;">
+          <span style="color: var(--live); font-weight: 700;" aria-hidden="true">✓</span>
+          <span class="body-s">{{c}}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <x-import component-from-global-scope="ConcourseC.Notice" title="We earn a commission.">Expedia pays us if you book. It doesn't change your price.</x-import>
+
+    <div style="display: flex; flex-direction: column; gap: var(--space-2);">
+      <x-import component-from-global-scope="ConcourseC.Button" variant="primary" size="lg" block="{{yes}}" href="MyTrips.dc.html">Continue to Expedia ↗</x-import>
+      <x-import component-from-global-scope="ConcourseC.Button" variant="ghost" block="{{yes}}" href="TripDetail.dc.html">Back to the trip</x-import>
+    </div>
+    <p class="body-s" style="margin: 0; color: var(--ink-muted); text-align: center;">Booked it? Mark it in My Trips and we'll keep your plan together.</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const theme = (this.state && this.state.theme) || this.props.theme || 'light';
+    return {
+      theme,
+      setTheme: (t) => this.setState({ theme: t }),
+      yes: true,
+      carried: ['Savannah, Historic District', 'Fri Dec 12 – Sun Dec 14', '2 adults, 1 room']
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "$ref": "#/definitions/ClickEvent",
+  "definitions": {
+    "ClickEvent": {
+      "type": "object",
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "linkId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourcePage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "anonymousKey": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "eventId",
+        "linkId",
+        "sourcePage",
+        "at",
+        "anonymousKey"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
