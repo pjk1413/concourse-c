@@ -1,7 +1,7 @@
 # 002 · Database foundation: local Supabase, typed access, RLS tests
 
 ## Status
-not_started
+done
 
 ## Linear
 TBD
@@ -35,9 +35,9 @@ Out:
 - Creating the hosted Supabase project (human, see Escalate).
 
 ## Acceptance criteria
-- [ ] `pnpm --filter @concourse/db reset` builds a fresh local DB with seed data.
-- [ ] RLS integration suite passes and is wired into CI (job skipped with a clear message when Docker is unavailable).
-- [ ] New migrations only; the init migration is not edited.
+- [x] `pnpm --filter @concourse/db reset` builds a fresh local DB with seed data.
+- [x] RLS integration suite passes and is wired into CI (job skipped with a clear message when Docker is unavailable).
+- [x] New migrations only; the init migration is not edited.
 
 ## Verification
 - `./init.sh` passes (lint, typecheck, unit, structure).

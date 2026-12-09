@@ -1,14 +1,16 @@
 // Sensor: static checks over the migrations, so RLS mistakes fail before any database exists.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const dir = join(__dirname, '..', 'supabase', 'migrations');
+const root = join(__dirname, '..');
+const dir = join(root, 'supabase', 'migrations');
 const sql = readdirSync(dir)
   .filter((f) => f.endsWith('.sql'))
   .sort()
   .map((f) => readFileSync(join(dir, f), 'utf8'))
   .join('\n');
 const tables = [...sql.matchAll(/create table (\w+\.\w+)/g)].map((m) => m[1] as string);
+const seed = readFileSync(join(root, 'supabase', 'seed.sql'), 'utf8');
 
 describe('migrations', () => {
   it('declare at least one table', () => expect(tables.length).toBeGreaterThan(0));
@@ -22,5 +24,29 @@ describe('migrations', () => {
   });
   it('gives anon and authenticated no access to ops', () => {
     expect(sql).toContain('revoke all on schema ops from anon, authenticated');
+  });
+});
+
+describe('local supabase foundation', () => {
+  it('has config.toml for local dev', () => {
+    expect(existsSync(join(root, 'supabase', 'config.toml'))).toBe(true);
+  });
+  it('seeds 3 origins, 5 destinations, neighborhoods, and a published manifest', () => {
+    expect(seed).toMatch(/'STL'/);
+    expect(seed).toMatch(/'MCI'/);
+    expect(seed).toMatch(/'ORD'/);
+    expect(seed).toMatch(/'denver'/);
+    expect(seed).toMatch(/'nashville'/);
+    expect(seed).toMatch(/'austin'/);
+    expect(seed).toMatch(/'minneapolis'/);
+    expect(seed).toMatch(/'new-orleans'/);
+    expect(seed).toMatch(/insert into public\.neighborhoods/);
+    expect(seed).toMatch(/status',\s*'published'|status = 'published'|'published'/);
+  });
+  it('commits generated Database types', () => {
+    const types = readFileSync(join(root, 'types.gen.ts'), 'utf8');
+    expect(types).toMatch(/export type Database = \{/);
+    expect(types).toMatch(/ops:\s*\{/);
+    expect(types).toMatch(/trips:/);
   });
 });
