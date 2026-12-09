@@ -1,7 +1,7 @@
 # 006 · Worker foundation: API client, guards, fetch, backups
 
 ## Status
-not_started
+in_progress (agent, 2026-12-09)
 
 ## Linear
 TBD
