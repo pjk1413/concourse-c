@@ -1,7 +1,7 @@
 # 007 · Platform: CI hardening and deploy pipelines (no prod deploys)
 
 ## Status
-not_started
+done
 
 ## Linear
 TBD
@@ -37,8 +37,8 @@ Out:
 - Running a production deploy.
 
 ## Acceptance criteria
-- [ ] CI green on main and required for merge.
-- [ ] Deploy workflows exist and refuse to run without approval.
+- [x] CI green on main and required for merge.
+- [x] Deploy workflows exist and refuse to run without approval.
 
 ## Verification
 - `./init.sh` passes (lint, typecheck, unit, structure).

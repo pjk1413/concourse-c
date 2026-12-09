@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "concourse-c-prod"
+  },
+  "targets": {
+    "concourse-c-prod": {
+      "hosting": {
+        "web": ["concourse-c-web"],
+        "tower": ["concourse-c-tower"]
+      }
+    }
+  },
+  "etags": {}
+}
