@@ -1,10 +1,10 @@
 # 001 · Contracts v1: every shape the lanes share
 
 ## Status
-not_started
+in_progress (agent, 2026-12-09)
 
 ## Linear
-TBD
+PRO-1071
 
 ## Lane
 contracts
