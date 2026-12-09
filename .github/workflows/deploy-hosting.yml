@@ -1,0 +1,56 @@
+# Manual Firebase Hosting deploy for apps/web and apps/tower.
+# Requires GitHub Environment "production" with a required reviewer.
+# Does not create GCP/Firebase projects or secrets — those are Patrick (PRO-1075 escalate).
+name: deploy-hosting
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: Which Hosting site to deploy
+        required: true
+        type: choice
+        options: [both, web, tower]
+        default: both
+permissions:
+  contents: read
+  id-token: write
+concurrency: { group: deploy-hosting-production, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Build shared packages
+        run: pnpm --filter @concourse/ui --filter @concourse/contracts build
+      - name: Build web
+        if: ${{ inputs.site == 'both' || inputs.site == 'web' }}
+        env:
+          NEXT_PUBLIC_API_BASE: ${{ vars.NEXT_PUBLIC_API_BASE }}
+        run: pnpm --filter @concourse/web build
+      - name: Build tower
+        if: ${{ inputs.site == 'both' || inputs.site == 'tower' }}
+        env:
+          NEXT_PUBLIC_API_BASE: ${{ vars.NEXT_PUBLIC_API_BASE }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: pnpm --filter @concourse/tower build
+      - name: Authenticate to Google Cloud (WIF)
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools@13
+      - name: Deploy web
+        if: ${{ inputs.site == 'both' || inputs.site == 'web' }}
+        run: firebase deploy --only hosting:web --project "${{ vars.GCP_PROJECT_ID }}" --non-interactive
+      - name: Deploy tower
+        if: ${{ inputs.site == 'both' || inputs.site == 'tower' }}
+        run: firebase deploy --only hosting:tower --project "${{ vars.GCP_PROJECT_ID }}" --non-interactive
