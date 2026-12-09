@@ -1,7 +1,7 @@
 # 003 · API foundation: Supabase repos, auth, errors, deploy
 
 ## Status
-not_started
+in_progress (agent, 2026-12-09)
 
 ## Linear
 TBD
