@@ -1,10 +1,10 @@
 # 001 · Contracts v1: every shape the lanes share
 
 ## Status
-not_started
+done
 
 ## Linear
-TBD
+PRO-1071
 
 ## Lane
 contracts
@@ -36,10 +36,10 @@ Out:
 - Runtime code in apps.
 
 ## Acceptance criteria
-- [ ] All listed schemas exported from `@concourse/contracts` with JSDoc on every field.
-- [ ] `TripItem.status` is exactly saved | clicked | booked | partner_confirmed | canceled.
-- [ ] `PublishBundle` rejects a manifest whose slots or destinations repeat (reuses DailyManifest).
-- [ ] JSON Schemas regenerated and committed; structure check passes.
+- [x] All listed schemas exported from `@concourse/contracts` with JSDoc on every field.
+- [x] `TripItem.status` is exactly saved | clicked | booked | partner_confirmed | canceled.
+- [x] `PublishBundle` rejects a manifest whose slots or destinations repeat (reuses DailyManifest).
+- [x] JSON Schemas regenerated and committed; structure check passes.
 
 ## Verification
 - `./init.sh` passes (lint, typecheck, unit, structure).

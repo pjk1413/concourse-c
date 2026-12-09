@@ -1,0 +1,44 @@
+{
+  "$ref": "#/definitions/SourceRecord",
+  "definitions": {
+    "SourceRecord": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "contentRights": {
+          "type": "string",
+          "enum": [
+            "facts_only",
+            "licensed",
+            "public_domain",
+            "partner"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "id",
+        "url",
+        "retrievedAt",
+        "contentRights",
+        "sha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

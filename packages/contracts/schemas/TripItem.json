@@ -1,0 +1,83 @@
+{
+  "$ref": "#/definitions/TripItem",
+  "definitions": {
+    "TripItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tripId": {
+          "$ref": "#/definitions/TripItem/properties/id"
+        },
+        "userId": {
+          "$ref": "#/definitions/TripItem/properties/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "flight",
+            "hotel",
+            "activity",
+            "car",
+            "meal",
+            "note"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startsAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "saved",
+            "clicked",
+            "booked",
+            "partner_confirmed",
+            "canceled"
+          ]
+        },
+        "plannedUsd": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "$ref": "#/definitions/TripItem/properties/startsAt/anyOf/0"
+        }
+      },
+      "required": [
+        "id",
+        "tripId",
+        "userId",
+        "kind",
+        "title",
+        "startsAt",
+        "status",
+        "plannedUsd",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

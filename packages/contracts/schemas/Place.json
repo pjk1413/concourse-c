@@ -1,0 +1,88 @@
+{
+  "$ref": "#/definitions/Place",
+  "definitions": {
+    "Place": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "destination": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "neighborhood": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Place/properties/destination"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "restaurant",
+            "sight",
+            "activity",
+            "transit",
+            "event"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "isFree": {
+          "type": "boolean"
+        },
+        "validUntil": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceRecordId": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Place/properties/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "destination",
+        "neighborhood",
+        "kind",
+        "name",
+        "summary",
+        "isFree",
+        "validUntil",
+        "sourceRecordId",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
