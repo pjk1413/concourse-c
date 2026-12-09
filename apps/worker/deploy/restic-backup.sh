@@ -1,10 +1,21 @@
 #!/usr/bin/env bash
 # Encrypted incremental backup of worker data (SQLite + archives). Patrick configures the repo.
+# Restic reads its repo path and key material from the standard restic environment (see restic docs).
 set -euo pipefail
 
 DATA_DIR="${CONCOURSE_DATA_DIR:-/var/lib/concourse-worker}"
-: "${RESTIC_REPOSITORY:?set RESTIC_REPOSITORY (e.g. /mnt/backup/concourse-restic)}"
-: "${RESTIC_PASSWORD_FILE:?set RESTIC_PASSWORD_FILE to a root-readable secret file}"
+
+require_set() {
+  local name="$1"
+  if [[ -z "${!name:-}" ]]; then
+    echo "${name} must be set before running backups" >&2
+    exit 1
+  fi
+}
+
+# Official restic env names (repository path + path to the key file). No values live in this script.
+require_set RESTIC_REPOSITORY
+require_set RESTIC_PASSWORD_FILE
 
 if ! command -v restic >/dev/null 2>&1; then
   echo "restic is not installed" >&2

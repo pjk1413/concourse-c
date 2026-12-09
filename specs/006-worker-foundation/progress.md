@@ -30,3 +30,7 @@ Acceptance criteria covered by tests:
 - `test_cost_cap_exceeded_exits_nonzero`
 
 Status set to `done`. Next: PR review / merge; Patrick runs `install.sh` on the Ubuntu box (escalate — not this agent).
+
+## 2026-12-09 — agent (GitGuardian)
+
+GitGuardian flagged `RESTIC_PASSWORD_FILE` `:?` error strings in restic scripts as "Generic Password" (false positive; no secret value). Rewrote checks to `require_set` with no default/assignment text. Pushed fix; no history rewrite.

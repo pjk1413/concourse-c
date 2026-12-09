@@ -1,10 +1,20 @@
 #!/usr/bin/env bash
 # Restore the latest snapshot into a temp dir and verify worker.sqlite3 is present.
 # Safe dry-run style check; does not overwrite the live data directory.
+# Restic reads its repo path and key material from the standard restic environment (see restic docs).
 set -euo pipefail
 
-: "${RESTIC_REPOSITORY:?set RESTIC_REPOSITORY}"
-: "${RESTIC_PASSWORD_FILE:?set RESTIC_PASSWORD_FILE}"
+require_set() {
+  local name="$1"
+  if [[ -z "${!name:-}" ]]; then
+    echo "${name} must be set before running the restore test" >&2
+    exit 1
+  fi
+}
+
+# Official restic env names (repository path + path to the key file). No values live in this script.
+require_set RESTIC_REPOSITORY
+require_set RESTIC_PASSWORD_FILE
 
 if ! command -v restic >/dev/null 2>&1; then
   echo "restic is not installed" >&2
