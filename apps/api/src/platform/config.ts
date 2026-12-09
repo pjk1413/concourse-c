@@ -8,8 +8,15 @@ const Env = z.object({
   DATA_SOURCE: z.enum(['memory', 'supabase']).default('memory'),
   SUPABASE_URL: z.string().url().optional(),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1).optional(),
+  /** HS256 secret used to verify Supabase Auth JWTs (traveler + Tower). */
+  SUPABASE_JWT_SECRET: z.string().min(32).optional(),
+  /** Shared secret for worker → API machine auth (constant-time compare). */
+  WORKER_TOKEN: z.string().min(16).optional(),
   /** Comma-separated web origins allowed by CORS. */
   ALLOWED_ORIGINS: z.string().default('http://localhost:3000,http://localhost:3001'),
+  /** Fixed-window rate limit for /v1 and /out (per IP). */
+  RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(60_000),
+  RATE_LIMIT_MAX: z.coerce.number().int().positive().default(120),
 });
 export type Config = z.infer<typeof Env>;
 
