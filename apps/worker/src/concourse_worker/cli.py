@@ -7,7 +7,9 @@ import sys
 from collections.abc import Callable
 from datetime import UTC, datetime
 
+from .api_client import ApiClient
 from .config import Config, load_config
+from .guards import CostCapExceeded
 from .jobs import validate_seed
 from .log import log
 from .store import RunAlreadySucceeded, Store
@@ -27,18 +29,36 @@ def main(argv: list[str] | None = None) -> int:
 
     config = load_config()
     store = Store(config.db_path)
+    client = ApiClient(config.api_base, config.publish_token)
     run_id = args.run_id or f"{args.job}-{datetime.now(UTC):%Y-%m-%d}"
+    exit_code = 0
     try:
         JOBS[args.job](config, store, run_id)
     except RunAlreadySucceeded:
         log("info", "run already succeeded; nothing to do", run_id=run_id)
+        _push_heartbeat(client, store, run_id, status="succeeded")
         return 0
+    except CostCapExceeded as e:
+        store.finish(run_id, ok=False, error=str(e))
+        log("error", "run failed: cost cap", run_id=run_id, error=str(e))
+        _push_heartbeat(client, store, run_id, status="failed")
+        return 1
     except Exception as e:  # noqa: BLE001 - record any failure, then exit non-zero for systemd
         store.finish(run_id, ok=False, error=str(e))
         log("error", "run failed", run_id=run_id, error=str(e))
+        _push_heartbeat(client, store, run_id, status="failed")
         return 1
     store.finish(run_id, ok=True)
-    return 0
+    _push_heartbeat(client, store, run_id, status="succeeded")
+    return exit_code
+
+
+def _push_heartbeat(client: ApiClient, store: Store, run_id: str, *, status: str) -> None:
+    payload = {**store.heartbeat(), "runId": run_id, "status": status}
+    try:
+        client.push_heartbeat(payload)
+    except Exception as e:  # noqa: BLE001 - heartbeat must not mask job outcome
+        log("warn", "heartbeat push failed", run_id=run_id, error=str(e))
 
 
 if __name__ == "__main__":

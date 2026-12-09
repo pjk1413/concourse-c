@@ -1,0 +1,14 @@
+[Unit]
+Description=Concourse C worker restic backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=-/etc/concourse/worker.env
+EnvironmentFile=-/etc/concourse/restic.env
+ExecStart=/usr/local/sbin/concourse-restic-backup
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
